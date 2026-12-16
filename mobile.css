@@ -1,0 +1,139 @@
+@media(max-width:940px),(max-height:520px){
+ nav,#lang{display:none}
+ #hamburger,#quickMusic{display:inline-flex}
+ .tools{gap:4px} #quickMusic{padding:0 12px;gap:8px;font-size:10px}
+ #quickMusic svg{width:18px}
+ #actions .now{display:none}#musicDock{display:flex}
+ #introFoot .hint{display:none}
+ #panel{--padding:max(23px,env(safe-area-inset-right))}
+}
+@media(max-aspect-ratio:9/10){
+ :root{--edge:6.25vw;--bottom:max(27px,env(safe-area-inset-bottom))}
+ #landing{top:38.2%}
+ #landing h1{font-size:min(24vw,12.9vh);line-height:.75;white-space:normal}
+ #landing h1 em{display:block;padding-left:.24em}
+ #motto{font-size:clamp(8px,2.1vw,12px);letter-spacing:.27em;margin-top:3.9vh}
+ #enter{margin-top:5.7vh;gap:20px}
+ .halo{width:clamp(52px,7.6vh,81px)}
+ #enter .caps{font-size:10px;letter-spacing:.18em}
+ .cover #shade{background:linear-gradient(to bottom,#04152d66,transparent 23%,transparent 33%,#01162540 47%,#02142714 70%,#010b19ba 100%)}
+ #curtain h2{font-size:18vw}
+ #curtain>div{flex-direction:column}
+ #introFoot .hint{display:none}
+ #introFoot .sound span{display:none}
+ #introFoot .sound{width:44px;margin-right:-10px}
+ #actions{gap:4px;margin-bottom:6px}
+ #actions .now{display:none}
+ #musicDock{display:flex}
+ #current strong{font-size:13px}
+ #current small{font-size:9px}
+ .now{gap:12px}
+ .now img{width:43px;height:43px}
+ .now svg{width:16px}
+ .now strong{font-size:13px}
+ .now small{font-size:11px}
+ #timebar{gap:12px}
+ #stream{right:50%;transform:translateX(50%);bottom:calc(var(--bottom) + 108px)}
+}
+@media(max-width:540px){
+ :root{--top:max(12px,env(safe-area-inset-top))}
+ header{height:60px}
+ #brand{width:76px;margin-left:-6px}
+ .tools{gap:0}
+ #content{padding-top:2px}
+ .topline{padding-bottom:10px}
+ #score{grid-template-columns:58px 1fr 40px;column-gap:13px;padding:18px 0 8px;margin:20px 0}
+ #score img{grid-row:span 1}
+ #scorePlay{width:40px;height:40px}
+ #progress,.meter{grid-column:1/4}
+ #progress{height:31px;margin-top:14px}
+ .meter{min-height:32px}
+ .meter .sound{margin:0 auto}
+ #volume{display:none}
+ #search{font-size:16px}
+ .sub label{padding:0 10px;width:51%}
+ .sub .caps{font-size:9px}
+ #shelf button{width:29%}
+ #shelf{gap:12px}
+ #shelf button,#tracks button{font-size:13px}
+ #tracks button b{display:none}
+ #albumRow{margin-top:14px}
+ h3{font-size:17px}
+ .titleRow a{font-size:11px}
+ #scenes{gap:18px 12px;margin:22px 0}
+ #scenes button{font-size:13px}
+ #scenes small{font-size:10px}
+ #about p{font-size:21px}
+ .guide{font-size:12px}
+ #actions .icon{width:39px}
+ #actions svg{width:20px}
+ .streamTop .icon{width:34px}
+}
+@media(max-width:380px){
+ #actions{gap:0}
+ #current{max-width:31vw}
+ #current strong{font-size:12px}
+ #current small{font-size:8px}
+ #quickMusic{padding:0 7px}
+ .tools .icon{width:39px}
+ .now svg{display:none}
+ .scoreText h3{font-size:15px}
+ .scoreText small{font-size:9px}
+ #shelf button{width:35%}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #landing{top:37%}
+ #landing h1{font-size:12vh}
+ #motto{margin-top:3.1vh}
+ #enter{margin-top:4.8vh;gap:16px}
+ #enter .caps{font-size:9px}
+ footer{bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media(max-height:540px) and (orientation:landscape){
+ :root{--top:5px;--bottom:max(9px,env(safe-area-inset-bottom))}
+ header{height:46px}
+ #brand{width:66px}
+ #landing{top:35%}
+ #landing h1{font-size:19.5vh}
+ #motto{margin-top:2vh;font-size:9px}
+ #enter{margin-top:5vh;gap:15px;flex-direction:row}
+ .halo{width:42px}
+ .halo:before{inset:-5px}
+ #enter .caps{font-size:9px}
+ footer{bottom:var(--bottom)}
+ .now img{width:36px;height:36px}
+ .now strong{font-size:12px}
+ .now small{font-size:10px}
+ #actions{margin-bottom:0}
+ #actions .icon{height:38px}
+ #stream{bottom:calc(65px + var(--bottom));right:var(--safeR);width:min(360px,70%)}
+ #stream iframe{height:125px}
+ .streamBtm{padding:4px}
+ #curtain h2{font-size:18vh}
+ .topline{padding-bottom:0}
+ #panel h2{font-size:44px}
+ #menu button{font-size:32px;height:19%}
+ #menu{height:64vh}
+}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+.lite *,.lite *:after,.lite *:before{animation:none!important}
+
+/* Set an explicit square even where an SVG contributes its intrinsic height. */
+.halo{display:flex;align-items:center;justify-content:center;min-height:0;height:clamp(62px,8.5vh,92px)}
+.halo svg{width:26px;height:26px}
+#landing h1,#landing h1 em{letter-spacing:-.05em;word-spacing:.04em}
+#screens{isolation:isolate}
+#shade{background:linear-gradient(to bottom,#010913bf,#01091338 15%,transparent 27%,transparent 67%,#00091445 79%,#000914eb)}
+#screens .outgoing,#screens .live{backface-visibility:hidden}
+#stream iframe{color-scheme:normal}
+#scenes img{background:#183140}
+@media(max-aspect-ratio:9/10){.halo{height:clamp(52px,7.6vh,81px)}}
+@media(max-height:540px) and (orientation:landscape){.halo{height:42px}.halo svg{width:18px;height:18px}}
+@media(max-height:670px) and (orientation:landscape){#introFoot .hint{visibility:hidden}}
+@media(max-height:780px) and (orientation:portrait){#enter{gap:15px;margin-top:4.7vh}}
+@media(max-width:350px){.now{gap:9px}.now strong{font-size:12px}#scenes small{display:none}}
+@supports(height:100dvh){#landing h1{font-size:clamp(56px,min(11.9vw,20dvh),270px)}#motto{margin-top:2.55dvh}#enter{margin-top:5.7dvh}
+@media(max-aspect-ratio:9/10){#landing h1{font-size:min(24vw,12.9dvh)}#motto{margin-top:3.9dvh}}
+@media(max-height:780px) and (orientation:portrait){#landing h1{font-size:min(24vw,12dvh)}#motto{margin-top:3.1dvh}#enter{margin-top:4.7dvh}}
+@media(max-height:540px) and (orientation:landscape){#landing h1{font-size:19.5dvh}#motto{margin-top:2dvh}#enter{margin-top:5dvh}}}
+

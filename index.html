@@ -1,26 +1,130 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Beach Desire — A Journey Through Sound</title>
-<meta name="description" content="Discover Beach Desire and Where We Belong. Seven electronic albums, from Tuscan sunset to Mediterranean sunrise.">
-<meta property="og:title" content="Beach Desire — Feel the rhythm. Follow the sea."><meta property="og:image" content="share.jpg"><meta property="og:type" content="website"><meta property="og:description" content="A journey through sound, from Tuscany to the dance floor.">
-<link rel="icon" href="BD.png"><link rel="stylesheet" href="style.css">
-<script src="catalog.js"></script><script defer src="surf.js"></script><script defer src="app.js"></script></head>
-<body>
-<div id="stage"></div><div id="shade"></div><div id="glow"></div>
-<header><button id="brand" aria-label="Beach Desire"><img src="BD.webp" alt="BD"></button>
-<nav id="links"><button id="home">Experience</button><button id="music">Music</button><button id="albums">Albums</button><button id="about">About</button><a target="_blank" rel="noopener" href="https://suno.com/@beachdesire">Suno ↗</a></nav>
-<div class="opts"><button id="mode" aria-label="Video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></button><button id="lang">IT</button><button id="sound"><span id="bars"></span><span id="state"></span></button><button id="menu" aria-label="Menu">☰</button></div></header>
-<main><article id="story"></article>
-<footer><button id="chapter"></button><button id="scroll"></button><div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></footer><div id="progress"></div></main>
-<section id="library" hidden><div class="inner"><small>Beach Desire &nbsp; / &nbsp; Where We Belong</small><h2 id="soul"></h2>
-<div class="filters"><input id="find" type="search"><select id="genre" aria-label="Genre"></select><button id="single"></button><button id="local"></button><input type="file" id="files" multiple accept="audio/*" hidden></div>
-<div class="rack"><button id="left" aria-label="Previous album">‹</button><div id="covers"></div><button id="right" aria-label="Next album">›</button></div><div id="tracks"></div></div></section>
-<audio id="audio" preload="none"></audio>
-<aside id="player" hidden><button id="expand"><img id="art" alt=""><span id="now"></span></button>
-<canvas id="wave" width="240" height="50"></canvas>
-<div class="controls"><button id="shuffle" aria-label="Shuffle">⤨</button><button id="back" aria-label="Previous track">⏮</button><button id="play" aria-label="Play / Pause">▶</button><button id="forward" aria-label="Next track">⏭</button><button id="repeat" aria-label="Repeat">↻</button></div>
-<label id="time"><span id="elapsed"></span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="duration"></span></label>
-<div class="volume"><button id="mute">Mute</button><input id="vol" type="range" aria-label="Volume" value="75"></div><button id="queue">☷</button><button id="close" aria-label="Close">×</button><div id="list" hidden></div></aside>
-<div id="intro" hidden><video muted playsinline id="opening"></video><button id="skip">Skip intro →</button></div>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04151f">
+<meta name="description" content="From the Mediterranean to the main stage. Dive into the music of Beach Desire, with Tonight We Come Alive and the full album collection.">
+<meta property="og:image" content="sea.jpg">
+<title>Beach Desire — Tonight We Come Alive</title>
+<link rel="icon" href="BD.png">
+<link rel="preload" href="sea.jpg" as="image">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mobile.css">
+<script src="catalog.js" defer></script>
+<script src="pulse.js" defer></script>
+<script src="ocean.js" defer></script>
+<script src="experience.js" defer></script>
+</head>
+<body class="cover">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.9Q6.5 3 8.3 4L20 11q1.6 1 0 2L8.3 20Q6.5 21 6.5 19Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+<symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+<symbol id="i-head" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H6q-3 0-3-3zM21 13h-4v8h1q3 0 3-3z"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-8v6" stroke-width="1.8"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M5 19 19 5m-12 0h12v12"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M1 9h22M1 15h22"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 9a9 9 0 1 0 .4 5M14 9h6V3"/></symbol>
+</svg>
+<main id="stage">
+  <div id="seascape"><canvas id="water"></canvas></div>
+  <div id="screens" aria-hidden="true">
+    <video id="a" muted playsinline webkit-playsinline disablepictureinpicture preload="none"></video>
+    <video id="b" muted playsinline webkit-playsinline disablepictureinpicture preload="none"></video>
+    <img id="still" alt="" hidden>
+  </div>
+  <div id="radiance"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div id="shade"></div>
+  <section id="landing">
+   <h1>Beach <em>Desire</em></h1>
+   <div id="motto" class="caps" data-tr="Feel the rhythm. Follow the sea.|Segui il ritmo. Segui il mare."></div>
+   <button id="enter"><span class="halo"><svg><use href="#i-play"/></svg></span><span class="caps" data-tr="Enter the experience|Inizia il viaggio"></span></button>
+  </section>
+  <div id="curtain">
+    <h2>Beach <em>Desire</em></h2>
+    <div><button class="pill" id="replay"><svg><use href="#i-loop"/></svg><span data-tr="Replay|Rivedi"></span></button>
+    <button class="pill" data-open="library"><svg><use href="#i-music"/></svg><span data-tr="Explore music|Esplora la musica"></span></button></div>
+  </div>
+  <span id="buffer" hidden></span>
+</main>
+<header class="chrome">
+ <button id="brand" aria-label="Beach Desire – Home"><img src="BD.webp" alt="Beach Desire"></button>
+ <nav class="caps">
+   <button id="experience" data-tr="Experience|Viaggio"></button>
+   <button data-open="chapters" data-tr="Chapters|Capitoli"></button>
+   <button data-open="library" data-tr="Music|Musica"></button>
+   <button data-open="about" data-tr="Artist|Artista"></button>
+ </nav>
+ <div class="tools">
+   <button id="quickMusic" data-open="library" class="caps"><svg><use href="#i-music"/></svg><span data-tr="Music|Musica"></span></button>
+   <button id="lang" class="caps">IT</button>
+   <button id="fullscreen" class="icon" data-a="Full screen|Schermo intero"><svg><use href="#i-expand"/></svg></button>
+   <button id="hamburger" class="icon" data-open="menu" data-a="Menu|Menu"><svg><use href="#i-menu"/></svg></button>
+ </div>
+</header>
+<footer class="chrome">
+ <div id="introFoot">
+   <button class="now" data-open="library"><img src="0.jpg" alt=""><span><strong>Tonight We Come Alive</strong><small>Piano Paradise</small></span><svg><use href="#i-music"/></svg></button>
+   <div class="hint"><svg><use href="#i-head"/></svg><span data-tr="Best with headphones|Consigliamo le cuffie"></span></div>
+   <button class="sound caps" data-a="Audio on or off|Attiva o disattiva l'audio"><svg><use href="#i-volume"/></svg><span></span></button>
+ </div>
+ <div id="filmFoot">
+   <div id="actions">
+    <button class="icon" id="toggle" data-a="Play or pause|Riproduci o metti in pausa"><svg><use href="#i-pause"/></svg></button>
+    <button id="current" data-open="chapters"><small id="chapterNumber"></small><strong id="chapterName"></strong></button>
+    <button class="now" data-open="library"><svg><use href="#i-music"/></svg><span><strong id="trackName">Tonight We Come Alive</strong><small id="albumName">Piano Paradise</small></span></button>
+    <button id="prev" class="icon" data-a="Previous scene|Scena precedente"><svg><use href="#i-prev"/></svg></button>
+    <button id="next" class="icon" data-a="Next scene|Scena successiva"><svg><use href="#i-arrow"/></svg></button>
+    <button class="sound icon" data-a="Audio on or off|Attiva o disattiva l'audio"><svg><use href="#i-volume"/></svg></button>
+    <button class="icon" id="musicDock" data-open="library" data-a="Music|Musica"><svg><use href="#i-music"/></svg></button>
+   </div>
+   <div id="timebar"><time id="elapsed">0:00</time><div id="rail"><div id="cuts"></div><input id="seek" type="range" min="0" max="171.23" step=".01" value="0" data-a="Film position|Posizione film"></div><time>2:51</time></div>
+ </div>
+</footer>
+<aside id="stream" hidden>
+ <div class="streamTop"><button id="streamToggle"><svg><use href="#i-down"/></svg><span id="streamName"></span></button>
+ <button id="streamPrev" class="icon" data-a="Previous song|Brano precedente"><svg><use href="#i-prev"/></svg></button>
+ <button id="streamNext" class="icon" data-a="Next song|Brano successivo"><svg><use href="#i-arrow"/></svg></button>
+ <button id="leaveStream" class="icon" data-a="Return to soundtrack|Torna alla colonna sonora"><svg><use href="#i-close"/></svg></button></div>
+ <div id="embed"></div>
+ <div class="streamBtm"><span data-tr="Press Play in the Suno player|Premi Play nel lettore Suno"></span><a id="openSong" href="https://suno.com/@beachdesire" target="_blank" rel="noopener">Suno <svg><use href="#i-ext"/></svg></a></div>
+</aside>
+<dialog id="panel" aria-labelledby="heading">
+ <div class="topline"><span class="caps" id="heading"></span><button class="icon" id="close" data-a="Close|Chiudi"><svg><use href="#i-close"/></svg></button></div>
+ <div id="content">
+  <section id="menu"><button id="menuHome" data-tr="Experience|Viaggio"></button><button data-open="chapters" data-tr="Chapters|Capitoli"></button><button data-open="library" data-tr="Music|Musica"></button><button data-open="about" data-tr="Artist|Artista"></button><button id="lang2">Italiano</button></section>
+  <section id="chapters"><h2 data-tr="The journey|Il viaggio"></h2><div id="scenes"></div><p class="guide" data-tr="Swipe, scroll or use the arrow keys to change scenes.|Scorri con il dito, la rotellina o le frecce per cambiare scena."></p></section>
+  <section id="library">
+    <div class="titleRow"><h2 data-tr="Music|Musica"></h2><a class="caps" href="https://suno.com/@beachdesire" target="_blank" rel="noopener">@beachdesire <svg><use href="#i-ext"/></svg></a></div>
+    <div id="score">
+      <img src="0.jpg" alt="Piano Paradise">
+      <div class="scoreText"><small class="caps" data-tr="Film soundtrack|Colonna sonora"></small><h3>Tonight We Come Alive</h3></div>
+      <button id="scorePlay" class="icon" data-a="Play or pause soundtrack|Riproduci o ferma la colonna sonora"><svg><use href="#i-play"/></svg></button>
+      <div id="progress"><div id="wave"></div><input type="range" id="playhead" min="0" value="0" step=".01" max="171.23" data-a="Song position|Posizione brano"></div>
+      <div class="meter"><span id="playTime">0:00</span><button class="sound icon" data-a="Audio on or off|Attiva o disattiva l'audio"><svg><use href="#i-volume"/></svg></button><input id="volume" type="range" min="0" max="1" value=".84" step=".01" aria-label="Volume"><span>2:51</span></div>
+    </div>
+    <div class="sub"><span id="countLabel" class="caps"></span><label><svg><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off"></label></div>
+    <div id="shelf"></div><div class="titleRow" id="albumRow"><h3 id="listing"></h3><a id="openAlbum" target="_blank" rel="noopener">Suno <svg><use href="#i-ext"/></svg></a></div>
+    <div id="tracks"></div>
+  </section>
+  <section id="about"><h2>Beach <em>Desire</em></h2>
+   <p data-tr="From the Tuscan coast to the lights of an open-air stage. Beach Desire brings piano, house rhythms and the voices of summer to the Mediterranean after dark.|Dalla costa toscana alle luci di un palco all’aperto. Beach Desire porta il pianoforte, i ritmi house e le voci dell’estate nelle notti del Mediterraneo."></p>
+   <a class="pill" href="https://suno.com/@beachdesire" target="_blank" rel="noopener">Beach Desire &nbsp; / &nbsp; Suno <svg><use href="#i-ext"/></svg></a>
+   <button id="fx" class="pill"></button>
+  </section>
+ </div>
+</dialog>
+<audio id="scoreAudio" src="tonight.mp3" preload="metadata"></audio>
+<div role="status" id="notice" hidden></div>
 </body></html>
 
