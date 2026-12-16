@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beach Desire — A Journey Through Sound</title>
+<meta name="description" content="Discover Beach Desire and Where We Belong. Seven electronic albums, from Tuscan sunset to Mediterranean sunrise.">
+<meta property="og:title" content="Beach Desire — Feel the rhythm. Follow the sea."><meta property="og:image" content="share.jpg"><meta property="og:type" content="website"><meta property="og:description" content="A journey through sound, from Tuscany to the dance floor.">
+<link rel="icon" href="BD.png"><link rel="stylesheet" href="style.css">
+<script src="catalog.js"></script><script defer src="surf.js"></script><script defer src="app.js"></script></head>
+<body>
+<div id="stage"></div><div id="shade"></div><div id="glow"></div>
+<header><button id="brand" aria-label="Beach Desire"><img src="BD.webp" alt="BD"></button>
+<nav id="links"><button id="home">Experience</button><button id="music">Music</button><button id="albums">Albums</button><button id="about">About</button><a target="_blank" rel="noopener" href="https://suno.com/@beachdesire">Suno ↗</a></nav>
+<div class="opts"><button id="mode" aria-label="Video"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></button><button id="lang">IT</button><button id="sound"><span id="bars"></span><span id="state"></span></button><button id="menu" aria-label="Menu">☰</button></div></header>
+<main><article id="story"></article>
+<footer><button id="chapter"></button><button id="scroll"></button><div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></footer><div id="progress"></div></main>
+<section id="library" hidden><div class="inner"><small>Beach Desire &nbsp; / &nbsp; Where We Belong</small><h2 id="soul"></h2>
+<div class="filters"><input id="find" type="search"><select id="genre" aria-label="Genre"></select><button id="single"></button><button id="local"></button><input type="file" id="files" multiple accept="audio/*" hidden></div>
+<div class="rack"><button id="left" aria-label="Previous album">‹</button><div id="covers"></div><button id="right" aria-label="Next album">›</button></div><div id="tracks"></div></div></section>
+<audio id="audio" preload="none"></audio>
+<aside id="player" hidden><button id="expand"><img id="art" alt=""><span id="now"></span></button>
+<canvas id="wave" width="240" height="50"></canvas>
+<div class="controls"><button id="shuffle" aria-label="Shuffle">⤨</button><button id="back" aria-label="Previous track">⏮</button><button id="play" aria-label="Play / Pause">▶</button><button id="forward" aria-label="Next track">⏭</button><button id="repeat" aria-label="Repeat">↻</button></div>
+<label id="time"><span id="elapsed"></span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="duration"></span></label>
+<div class="volume"><button id="mute">Mute</button><input id="vol" type="range" aria-label="Volume" value="75"></div><button id="queue">☷</button><button id="close" aria-label="Close">×</button><div id="list" hidden></div></aside>
+<div id="intro" hidden><video muted playsinline id="opening"></video><button id="skip">Skip intro →</button></div>
+</body></html>
+
